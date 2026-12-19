@@ -1,0 +1,22 @@
+{
+  "name": "vr-emergency-visual-cues",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebXR prototype: adaptive visual cues for securing a road accident scene during first-aid training",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adaptive Visual Cues for Emergency Securing</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpolygon points=%2250,8 95,90 5,90%22 fill=%22none%22 stroke=%22%23e22%22 stroke-width=%2212%22/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main id="start" class="overlay">
+      <div class="card">
+        <h1>Securing an accident scene</h1>
+        <p class="lead">
+          You were the first car to arrive at a crash on a country road. Before you help the driver, you need to
+          make the scene safe. Guidance appears only when you seem stuck.
+        </p>
+        <div class="row">
+          <label>Participant ID <input id="participant" placeholder="P01" autocomplete="off" /></label>
+          <label>Condition
+            <select id="condition">
+              <option value="adaptive">Adaptive cues</option>
+              <option value="static">Static cues (always on)</option>
+              <option value="none">No cues</option>
+            </select>
+          </label>
+        </div>
+        <div class="row buttons">
+          <button id="go" class="primary">Start on desktop</button>
+          <span id="vr-slot"></span>
+        </div>
+        <p class="keys">
+          Desktop: click to look around · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>E</kbd> or click
+          to interact · <kbd>Esc</kbd> frees the mouse.<br />
+          VR: trigger to interact · left thumbstick to walk.
+        </p>
+      </div>
+    </main>
+
+    <div id="hud" hidden>
+      <div class="task-box" role="status" aria-live="polite">
+        <div id="step"></div>
+        <div id="task"></div>
+        <span id="vest-status" class="chip"></span>
+      </div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div id="prompt" class="prompt" hidden></div>
+      <div id="toast" class="toast" role="alert" hidden></div>
+    </div>
+
+    <main id="end" class="overlay" hidden>
+      <div class="card">
+        <h1>Scene secured</h1>
+        <table id="summary"></table>
+        <div class="row buttons">
+          <button id="download" class="primary">Download session log (CSV)</button>
+          <button id="again">Run again</button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
